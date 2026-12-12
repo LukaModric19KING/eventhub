@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: EventHub\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Invalid email or password."
+msgstr "Неверный email или пароль."
+
+msgid "This email is already registered."
+msgstr "Этот email уже зарегистрирован."
+
+msgid "Email, first name and last name are required."
+msgstr "Укажите email, имя и фамилию."
+
+msgid "Superuser must have is_staff=True and is_superuser=True."
+msgstr "Суперпользователю нужны права персонала и суперпользователя."
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "First name"
+msgstr "Имя"
+
+msgid "Last name"
+msgstr "Фамилия"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Inactive"
+msgstr "Неактивен"
+
+msgid "Staff"
+msgstr "Персонал"
+
+msgid "Member"
+msgstr "Участник"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Kazakh"
+msgstr "Казахский"
+
+msgid "Preferred language"
+msgstr "Предпочитаемый язык"
+
+msgid "Email verified at"
+msgstr "Email подтверждён"
+
+msgid "Verification reminder sent at"
+msgstr "Напоминание отправлено"
+
+msgid "Created at"
+msgstr "Создано"
+
+msgid "Verify your EventHub email"
+msgstr "Подтвердите email в EventHub"
+
+msgid "Your verification token (valid for 15 minutes): {token}"
+msgstr "Код подтверждения (действует 15 минут): {token}"
+
+msgid "Password confirmation is required."
+msgstr "Необходимо подтвердить пароль."
+
+msgid "The last superuser cannot be deleted."
+msgstr "Нельзя удалить последнего суперпользователя."
+
+msgid "Verification requested."
+msgstr "Подтверждение запрошено."
+
+msgid "Invalid or expired verification token."
+msgstr "Код подтверждения недействителен или истёк."
+
+msgid "Email verified."
+msgstr "Email подтверждён."
+
+msgid "Pending"
+msgstr "Ожидает подтверждения"
+
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Expired"
+msgstr "Истекло"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "Event"
+msgstr "Мероприятие"
+
+msgid "Events"
+msgstr "Мероприятия"
+
+msgid "Quantity"
+msgstr "Количество"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Expires at"
+msgstr "Истекает"
+
+msgid "Booking"
+msgstr "Бронирование"
+
+msgid "Bookings"
+msgstr "Бронирования"
+
+msgid "Verify your email first."
+msgstr "Сначала подтвердите email."
+
+msgid "Event cannot be changed."
+msgstr "Нельзя изменить мероприятие."
+
+msgid "Only pending bookings can be edited."
+msgstr "Изменять можно только ожидающие бронирования."
+
+msgid "Quantity must be positive."
+msgstr "Количество должно быть положительным."
+
+msgid "Not enough seats."
+msgstr "Недостаточно мест."
+
+msgid "An active booking already exists."
+msgstr "Активное бронирование уже существует."
+
+msgid "Booking has expired or cannot be confirmed."
+msgstr "Бронирование истекло или не может быть подтверждено."
+
+msgid "Booking status updated"
+msgstr "Статус бронирования изменён"
+
+msgid "Booking {id} for {event}: {status}; seats: {quantity}."
+msgstr "Бронирование {id}, {event}: {status}; мест: {quantity}."
+
+msgid "Operation conflicts with current state."
+msgstr "Операция несовместима с текущим состоянием."
+
+msgid "Service temporarily unavailable."
+msgstr "Сервис временно недоступен."
+
+msgid "Saved successfully; notification queue is unavailable. Do not repeat the write."
+msgstr "Сохранено; очередь уведомлений недоступна. Не повторяйте запись."
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Published"
+msgstr "Опубликовано"
+
+msgid "Completed"
+msgstr "Завершено"
+
+msgid "Organizer"
+msgstr "Организатор"
+
+msgid "Venue"
+msgstr "Площадка"
+
+msgid "Venues"
+msgstr "Площадки"
+
+msgid "Title (English)"
+msgstr "Название (английский)"
+
+msgid "Title (Russian)"
+msgstr "Название (русский)"
+
+msgid "Title (Kazakh)"
+msgstr "Название (казахский)"
+
+msgid "Description (English)"
+msgstr "Описание (английский)"
+
+msgid "Description (Russian)"
+msgstr "Описание (русский)"
+
+msgid "Description (Kazakh)"
+msgstr "Описание (казахский)"
+
+msgid "Starts at"
+msgstr "Начало"
+
+msgid "Ends at"
+msgstr "Окончание"
+
+msgid "Capacity"
+msgstr "Вместимость"
+
+msgid "End must be after start."
+msgstr "Окончание должно быть позже начала."
+
+msgid "Venue is inactive or capacity is too small."
+msgstr "Площадка неактивна или её вместимость недостаточна."
+
+msgid "Event overlaps a venue closure."
+msgstr "Мероприятие пересекается с закрытием площадки."
+
+msgid "Event is not open for booking."
+msgstr "Мероприятие недоступно для бронирования."
+
+msgid "Venue is unavailable."
+msgstr "Площадка недоступна."
+
+msgid "Venue cannot be changed."
+msgstr "Нельзя изменить площадку."
+
+msgid "Only draft events can be edited."
+msgstr "Изменять можно только черновики мероприятий."
+
+msgid "Event must start in the future."
+msgstr "Мероприятие должно начинаться в будущем."
+
+msgid "Event status updated"
+msgstr "Статус мероприятия изменён"
+
+msgid "{event}: {status}."
+msgstr "{event}: {status}."
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Rating"
+msgstr "Оценка"
+
+msgid "Review (English)"
+msgstr "Отзыв (английский)"
+
+msgid "Review (Russian)"
+msgstr "Отзыв (русский)"
+
+msgid "Review (Kazakh)"
+msgstr "Отзыв (казахский)"
+
+msgid "Digest sent at"
+msgstr "Сводка отправлена"
+
+msgid "Review"
+msgstr "Отзыв"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "A completed event and confirmed booking are required."
+msgstr "Нужны завершённое мероприятие и подтверждённое бронирование."
+
+msgid "You have already reviewed this event."
+msgstr "Вы уже оставили отзыв об этом мероприятии."
+
+msgid "Low event rating"
+msgstr "Низкая оценка мероприятия"
+
+msgid "{event} received a rating of {rating}/5."
+msgstr "{event} получило оценку {rating}/5."
+
+msgid "Event review digest"
+msgstr "Сводка отзывов о мероприятии"
+
+msgid "{event}: {count} new reviews, average rating {average}/5."
+msgstr "{event}: новых отзывов — {count}, средняя оценка — {average}/5."
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Name (English)"
+msgstr "Название (английский)"
+
+msgid "Name (Russian)"
+msgstr "Название (русский)"
+
+msgid "Name (Kazakh)"
+msgstr "Название (казахский)"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Capacity cannot invalidate a published event."
+msgstr "Вместимость не может стать меньше вместимости опубликованного мероприятия."
+
+msgid "Cancel published events before deactivating the venue."
+msgstr "Перед деактивацией площадки отмените опубликованные мероприятия."
+
+msgid "Reason (English)"
+msgstr "Причина (английский)"
+
+msgid "Reason (Russian)"
+msgstr "Причина (русский)"
+
+msgid "Reason (Kazakh)"
+msgstr "Причина (казахский)"
+
+msgid "Reminder sent at"
+msgstr "Напоминание отправлено"
+
+msgid "Venue closure"
+msgstr "Закрытие площадки"
+
+msgid "Venue closures"
+msgstr "Закрытия площадок"
+
+msgid "Closure conflicts with a published event."
+msgstr "Закрытие пересекается с опубликованным мероприятием."
+
+msgid "Upcoming venue closure"
+msgstr "Скорое закрытие площадки"
+
+msgid "Venue closure recorded"
+msgstr "Закрытие площадки зарегистрировано"
+
+msgid "{venue}: {reason}. From {start} until {end}."
+msgstr "{venue}: {reason}. С {start} до {end}."
+
+msgid "Personal info"
+msgstr "Личные данные"
+
+msgid "Permissions"
+msgstr "Права доступа"
+
+msgid "Important dates"
+msgstr "Важные даты"
+
+msgid "Activate"
+msgstr "Активировать"
+
+msgid "Deactivate"
+msgstr "Деактивировать"
+
+msgid "Publish selected"
+msgstr "Опубликовать выбранные"
+
+msgid "Cancel selected"
+msgstr "Отменить выбранные"
+
+msgid "Published events"
+msgstr "Опубликованные мероприятия"
+
+msgid "The last superuser cannot be demoted or deactivated."
+msgstr "Нельзя понизить права или отключить последнего суперпользователя."
+
+msgid "Superusers cannot be deleted in admin."
+msgstr "Суперпользователей нельзя удалять через админку."

@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: EventHub\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Invalid email or password."
+msgstr "Электрондық пошта немесе құпиясөз қате."
+
+msgid "This email is already registered."
+msgstr "Бұл электрондық пошта тіркелген."
+
+msgid "Email, first name and last name are required."
+msgstr "Электрондық пошта, аты және тегі қажет."
+
+msgid "Superuser must have is_staff=True and is_superuser=True."
+msgstr "Суперпайдаланушыға қызметкер және суперпайдаланушы құқықтары қажет."
+
+msgid "Email"
+msgstr "Электрондық пошта"
+
+msgid "First name"
+msgstr "Аты"
+
+msgid "Last name"
+msgstr "Тегі"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Inactive"
+msgstr "Белсенді емес"
+
+msgid "Staff"
+msgstr "Қызметкер"
+
+msgid "Member"
+msgstr "Қатысушы"
+
+msgid "English"
+msgstr "Ағылшын тілі"
+
+msgid "Russian"
+msgstr "Орыс тілі"
+
+msgid "Kazakh"
+msgstr "Қазақ тілі"
+
+msgid "Preferred language"
+msgstr "Таңдаулы тіл"
+
+msgid "Email verified at"
+msgstr "Пошта расталған уақыт"
+
+msgid "Verification reminder sent at"
+msgstr "Еске салу жіберілген уақыт"
+
+msgid "Created at"
+msgstr "Жасалған уақыт"
+
+msgid "Verify your EventHub email"
+msgstr "EventHub поштасын растаңыз"
+
+msgid "Your verification token (valid for 15 minutes): {token}"
+msgstr "Растау коды (15 минут жарамды): {token}"
+
+msgid "Password confirmation is required."
+msgstr "Құпиясөзді растау қажет."
+
+msgid "The last superuser cannot be deleted."
+msgstr "Соңғы суперпайдаланушыны жоюға болмайды."
+
+msgid "Verification requested."
+msgstr "Растау сұралды."
+
+msgid "Invalid or expired verification token."
+msgstr "Растау коды жарамсыз немесе мерзімі өткен."
+
+msgid "Email verified."
+msgstr "Электрондық пошта расталды."
+
+msgid "Pending"
+msgstr "Растауды күтуде"
+
+msgid "Confirmed"
+msgstr "Расталды"
+
+msgid "Cancelled"
+msgstr "Бас тартылды"
+
+msgid "Expired"
+msgstr "Мерзімі өтті"
+
+msgid "User"
+msgstr "Пайдаланушы"
+
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+msgid "Event"
+msgstr "Іс-шара"
+
+msgid "Events"
+msgstr "Іс-шаралар"
+
+msgid "Quantity"
+msgstr "Саны"
+
+msgid "Status"
+msgstr "Мәртебе"
+
+msgid "Expires at"
+msgstr "Жарамдылық мерзімі"
+
+msgid "Booking"
+msgstr "Брондау"
+
+msgid "Bookings"
+msgstr "Брондаулар"
+
+msgid "Verify your email first."
+msgstr "Алдымен электрондық поштаны растаңыз."
+
+msgid "Event cannot be changed."
+msgstr "Іс-шараны ауыстыруға болмайды."
+
+msgid "Only pending bookings can be edited."
+msgstr "Тек растауды күтіп тұрған брондауларды өзгертуге болады."
+
+msgid "Quantity must be positive."
+msgstr "Саны нөлден үлкен болуы керек."
+
+msgid "Not enough seats."
+msgstr "Орын жеткіліксіз."
+
+msgid "An active booking already exists."
+msgstr "Белсенді брондау бар."
+
+msgid "Booking has expired or cannot be confirmed."
+msgstr "Брондау мерзімі өткен немесе оны растау мүмкін емес."
+
+msgid "Booking status updated"
+msgstr "Брондау мәртебесі өзгерді"
+
+msgid "Booking {id} for {event}: {status}; seats: {quantity}."
+msgstr "{event} үшін {id} брондауы: {status}; орын саны: {quantity}."
+
+msgid "Operation conflicts with current state."
+msgstr "Әрекет ағымдағы күйге сәйкес келмейді."
+
+msgid "Service temporarily unavailable."
+msgstr "Қызмет уақытша қолжетімсіз."
+
+msgid "Saved successfully; notification queue is unavailable. Do not repeat the write."
+msgstr "Сақталды; хабарландыру кезегі қолжетімсіз. Жазуды қайталамаңыз."
+
+msgid "Draft"
+msgstr "Жоба"
+
+msgid "Published"
+msgstr "Жарияланды"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Organizer"
+msgstr "Ұйымдастырушы"
+
+msgid "Venue"
+msgstr "Өткізу орны"
+
+msgid "Venues"
+msgstr "Өткізу орындары"
+
+msgid "Title (English)"
+msgstr "Атауы (ағылшынша)"
+
+msgid "Title (Russian)"
+msgstr "Атауы (орысша)"
+
+msgid "Title (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+msgid "Description (English)"
+msgstr "Сипаттамасы (ағылшынша)"
+
+msgid "Description (Russian)"
+msgstr "Сипаттамасы (орысша)"
+
+msgid "Description (Kazakh)"
+msgstr "Сипаттамасы (қазақша)"
+
+msgid "Starts at"
+msgstr "Басталу уақыты"
+
+msgid "Ends at"
+msgstr "Аяқталу уақыты"
+
+msgid "Capacity"
+msgstr "Сыйымдылығы"
+
+msgid "End must be after start."
+msgstr "Аяқталу уақыты басталу уақытынан кейін болуы керек."
+
+msgid "Venue is inactive or capacity is too small."
+msgstr "Өткізу орны белсенді емес немесе сыйымдылығы жеткіліксіз."
+
+msgid "Event overlaps a venue closure."
+msgstr "Іс-шара өткізу орнының жабылу уақытымен қабаттасады."
+
+msgid "Event is not open for booking."
+msgstr "Іс-шараға брондау қолжетімсіз."
+
+msgid "Venue is unavailable."
+msgstr "Өткізу орны қолжетімсіз."
+
+msgid "Venue cannot be changed."
+msgstr "Өткізу орнын ауыстыруға болмайды."
+
+msgid "Only draft events can be edited."
+msgstr "Тек жоба күйіндегі іс-шараларды өзгертуге болады."
+
+msgid "Event must start in the future."
+msgstr "Іс-шара болашақта басталуы керек."
+
+msgid "Event status updated"
+msgstr "Іс-шара мәртебесі өзгерді"
+
+msgid "{event}: {status}."
+msgstr "{event}: {status}."
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Rating"
+msgstr "Баға"
+
+msgid "Review (English)"
+msgstr "Пікір (ағылшынша)"
+
+msgid "Review (Russian)"
+msgstr "Пікір (орысша)"
+
+msgid "Review (Kazakh)"
+msgstr "Пікір (қазақша)"
+
+msgid "Digest sent at"
+msgstr "Жиынтық жіберілген уақыт"
+
+msgid "Review"
+msgstr "Пікір"
+
+msgid "Reviews"
+msgstr "Пікірлер"
+
+msgid "A completed event and confirmed booking are required."
+msgstr "Аяқталған іс-шара мен расталған брондау қажет."
+
+msgid "You have already reviewed this event."
+msgstr "Сіз бұл іс-шараға пікір қалдырғансыз."
+
+msgid "Low event rating"
+msgstr "Іс-шараның бағасы төмен"
+
+msgid "{event} received a rating of {rating}/5."
+msgstr "{event} іс-шарасы {rating}/5 бағасын алды."
+
+msgid "Event review digest"
+msgstr "Іс-шара пікірлерінің жиынтығы"
+
+msgid "{event}: {count} new reviews, average rating {average}/5."
+msgstr "{event}: {count} жаңа пікір, орташа баға {average}/5."
+
+msgid "Owner"
+msgstr "Иесі"
+
+msgid "Name (English)"
+msgstr "Атауы (ағылшынша)"
+
+msgid "Name (Russian)"
+msgstr "Атауы (орысша)"
+
+msgid "Name (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+msgid "Address"
+msgstr "Мекенжай"
+
+msgid "Capacity cannot invalidate a published event."
+msgstr "Сыйымдылық жарияланған іс-шараның сыйымдылығынан аз болмауы керек."
+
+msgid "Cancel published events before deactivating the venue."
+msgstr "Өткізу орнын өшірмес бұрын жарияланған іс-шаралардан бас тартыңыз."
+
+msgid "Reason (English)"
+msgstr "Себебі (ағылшынша)"
+
+msgid "Reason (Russian)"
+msgstr "Себебі (орысша)"
+
+msgid "Reason (Kazakh)"
+msgstr "Себебі (қазақша)"
+
+msgid "Reminder sent at"
+msgstr "Еске салу жіберілген уақыт"
+
+msgid "Venue closure"
+msgstr "Өткізу орнының жабылуы"
+
+msgid "Venue closures"
+msgstr "Өткізу орындарының жабылуы"
+
+msgid "Closure conflicts with a published event."
+msgstr "Жабылу уақыты жарияланған іс-шарамен қабаттасады."
+
+msgid "Upcoming venue closure"
+msgstr "Өткізу орны жақында жабылады"
+
+msgid "Venue closure recorded"
+msgstr "Өткізу орнының жабылуы тіркелді"
+
+msgid "{venue}: {reason}. From {start} until {end}."
+msgstr "{venue}: {reason}. {start} уақытынан {end} уақытына дейін."
+
+msgid "Personal info"
+msgstr "Жеке мәліметтер"
+
+msgid "Permissions"
+msgstr "Рұқсаттар"
+
+msgid "Important dates"
+msgstr "Маңызды күндер"
+
+msgid "Activate"
+msgstr "Белсендіру"
+
+msgid "Deactivate"
+msgstr "Белсенділігін тоқтату"
+
+msgid "Publish selected"
+msgstr "Таңдалғандарды жариялау"
+
+msgid "Cancel selected"
+msgstr "Таңдалғандардан бас тарту"
+
+msgid "Published events"
+msgstr "Жарияланған іс-шаралар"
+
+msgid "The last superuser cannot be demoted or deactivated."
+msgstr "Соңғы суперпайдаланушының құқықтарын төмендетуге немесе оны өшіруге болмайды."
+
+msgid "Superusers cannot be deleted in admin."
+msgstr "Суперпайдаланушыларды әкімші панелінде жоюға болмайды."

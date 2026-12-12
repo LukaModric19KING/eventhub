@@ -68,3 +68,34 @@ UNFOLD = {
     "COMMAND": {"search_models": True},
     "DASHBOARD_CALLBACK": "apps.dashboard.dashboard",
 }
+
+from apps.auths.constants import ACCESS_LIFETIME, REFRESH_LIFETIME
+from settings.conf import BROKER_URL, REDIS_URL, SECURITY_REDIS_URL
+
+INSTALLED_APPS += ["rest_framework"]
+MIDDLEWARE += ["apps.i18n.LanguageMiddleware"]
+LANGUAGES = [("en", "English"), ("ru", "Русский"), ("kk", "Қазақша")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.i18n.LocalizedJWTAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+}
+SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": ACCESS_LIFETIME, "REFRESH_TOKEN_LIFETIME": REFRESH_LIFETIME}
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "eventhub",
+    }
+}
+CELERY_BROKER_URL = BROKER_URL
+CELERY_RESULT_BACKEND = BROKER_URL
+CELERY_RESULT_EXPIRES = 300
+CELERY_TASK_DEFAULT_QUEUE = "eventhub-coursework"
+CELERY_TASK_ALWAYS_EAGER = False
+CELERY_TASK_EAGER_PROPAGATES = True
+CELERY_BROKER_CONNECTION_TIMEOUT = 3
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = False
+CELERY_TIMEZONE = TIME_ZONE
+
+from settings.schedules import CELERY_BEAT_SCHEDULE

@@ -23,12 +23,13 @@ class Booking(models.Model):
     status = models.CharField(
         _("Status"), max_length=10, choices=Status.choices, default=Status.PENDING
     )
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(_("Created at"), auto_now_add=True)
     expires_at = models.DateTimeField(_("Expires at"))
 
     class Meta:
         ordering = ["-created_at", "-pk"]
         verbose_name = _("Booking")
+        verbose_name_plural = _("Bookings")
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(quantity__gt=0), name="booking_positive_quantity"

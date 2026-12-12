@@ -181,14 +181,7 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "url": "{{base_url}}/api/venues/v1/venues"
       }
@@ -397,14 +390,7 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "url": "{{base_url}}/api/events/v1/events"
       }
@@ -613,14 +599,7 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "url": "{{base_url}}/api/reviews/v1/reviews"
       }
@@ -722,14 +701,7 @@
         "url": "{{base_url}}/api/auths/v1/users/register",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "body": {
           "mode": "raw",
@@ -749,14 +721,7 @@
         "url": "{{base_url}}/api/auths/v1/users/login",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "body": {
           "mode": "raw",
@@ -814,14 +779,7 @@
         "url": "{{base_url}}/api/auths/v1/users/verification-confirm",
         "header": [],
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
+          "type": "noauth"
         },
         "body": {
           "mode": "raw",
@@ -1004,6 +962,36 @@
         "body": {
           "mode": "raw",
           "raw": "{\"refresh\":\"{{refresh_token}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Update my language",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/auths/v1/users/me",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"preferred_language\":\"KZ\"}",
           "options": {
             "raw": {
               "language": "json"

@@ -196,7 +196,7 @@ evidence lives in the outer workspace work/status; no private logs are published
 The required team of exactly five real students, shared spreadsheet, KBTU email verification,
 instructor team-lead permissions, actual Actarum activity, late/solo permission and defense
 cannot be satisfied by code. No membership, approval, dates or activity has been invented.
-GitHub publication requires verified ownership and explicit approval; no remote push occurred.
+GitHub repository: https://github.com/LukaModric19KING/eventhub. Publication is authorized by its owner; course acceptance remains a separate human requirement.
 
 Admin forbids deletion of any superuser and rejects demotion/deactivation of the last
 superuser (with a locked save guard). API deletion separately allows safe deletion when

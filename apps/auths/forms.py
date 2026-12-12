@@ -1,5 +1,7 @@
 from unfold.forms import UserChangeForm, UserCreationForm
 
+from django.utils.translation import gettext_lazy as _
+
 from apps.auths.models import User
 
 
@@ -13,7 +15,7 @@ class CreateUserForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             from django.core.exceptions import ValidationError
 
-            raise ValidationError("This email is already registered.")
+            raise ValidationError(_("This email is already registered."))
         return email
 
 

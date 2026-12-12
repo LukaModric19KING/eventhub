@@ -24,8 +24,8 @@ class Review(models.Model):
     body_en = models.TextField(_("Review (English)"))
     body_ru = models.TextField(_("Review (Russian)"))
     body_kk = models.TextField(_("Review (Kazakh)"))
-    created_at = models.DateTimeField(auto_now_add=True)
-    digest_sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(_("Created at"), auto_now_add=True)
+    digest_sent_at = models.DateTimeField(_("Digest sent at"), null=True, blank=True)
 
     class Meta:
         ordering = ["created_at", "pk"]

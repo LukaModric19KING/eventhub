@@ -51,7 +51,7 @@ class VenueClosure(models.Model):
     reason_en = models.TextField(_("Reason (English)"))
     reason_ru = models.TextField(_("Reason (Russian)"))
     reason_kk = models.TextField(_("Reason (Kazakh)"))
-    reminder_sent_at = models.DateTimeField(null=True, blank=True)
+    reminder_sent_at = models.DateTimeField(_("Reminder sent at"), null=True, blank=True)
 
     class Meta:
         ordering = ["starts_at", "pk"]

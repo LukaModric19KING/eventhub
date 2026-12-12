@@ -30,6 +30,7 @@ class Review(models.Model):
     class Meta:
         ordering = ["created_at", "pk"]
         verbose_name = _("Review")
+        verbose_name_plural = _("Reviews")
         constraints = [
             models.UniqueConstraint(fields=["author", "event"], name="one_review_per_event"),
             models.CheckConstraint(

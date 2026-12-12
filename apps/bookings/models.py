@@ -29,6 +29,7 @@ class Booking(models.Model):
     class Meta:
         ordering = ["-created_at", "-pk"]
         verbose_name = _("Booking")
+        verbose_name_plural = _("Bookings")
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(quantity__gt=0), name="booking_positive_quantity"

@@ -26,6 +26,7 @@ class Venue(models.Model):
     class Meta:
         ordering = ["pk"]
         verbose_name = _("Venue")
+        verbose_name_plural = _("Venues")
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(capacity__gt=0), name="venue_positive_capacity"
@@ -56,6 +57,7 @@ class VenueClosure(models.Model):
     class Meta:
         ordering = ["starts_at", "pk"]
         verbose_name = _("Venue closure")
+        verbose_name_plural = _("Venue closures")
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(ends_at__gt=models.F("starts_at")), name="closure_valid_interval"

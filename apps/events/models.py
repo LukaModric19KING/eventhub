@@ -38,6 +38,7 @@ class Event(models.Model):
     class Meta:
         ordering = ["starts_at", "pk"]
         verbose_name = _("Event")
+        verbose_name_plural = _("Events")
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(ends_at__gt=models.F("starts_at")), name="event_valid_interval"

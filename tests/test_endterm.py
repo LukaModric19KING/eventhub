@@ -325,3 +325,23 @@ class WorkflowTests(TestCase):
             f"/api/events/v1/events/{self.future.pk}", HTTP_ACCEPT_LANGUAGE="kk"
         )
         self.assertEqual(response.data["status_label"], "Жарияланды")
+
+    def test_admin_status_action_uses_business_service(self):
+        admin = User.objects.create_superuser(
+            "administrator@example.com",
+            "Strong-local-947!",
+            first_name="Demo",
+            last_name="Admin",
+            email_verified_at=timezone.now(),
+        )
+        self.client.force_authenticate(None)
+        self.client.force_login(admin)
+        draft = Event.objects.get(status="DRAFT")
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(
+                "/admin/events/event/",
+                {"action": "publish_selected", "_selected_action": [draft.pk]},
+            )
+        self.assertEqual(response.status_code, 302)
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, "PUBLISHED")

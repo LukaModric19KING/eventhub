@@ -40,6 +40,30 @@
     {
       "key": "reviews_id",
       "value": "1"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "verification_token",
+      "value": ""
+    },
+    {
+      "key": "event_start",
+      "value": ""
+    },
+    {
+      "key": "event_end",
+      "value": ""
+    },
+    {
+      "key": "closure_start",
+      "value": ""
+    },
+    {
+      "key": "closure_end",
+      "value": ""
     }
   ],
   "item": [
@@ -79,7 +103,7 @@
         "url": "{{base_url}}/api/auths/v1/users",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"email\": \"newreader@example.com\",\n  \"first_name\": \"Demo\",\n  \"last_name\": \"Reader\",\n  \"password\": \"{{password}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -124,7 +148,7 @@
         "url": "{{base_url}}/api/auths/v1/users/{{users_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"first_name\": \"Updated\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -187,7 +211,7 @@
         "url": "{{base_url}}/api/venues/v1/venues",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"name_en\": \"Community room\",\n  \"name_ru\": \"Общественный зал\",\n  \"name_kk\": \"Қоғамдық зал\",\n  \"description_en\": \"Meetings\",\n  \"description_ru\": \"Встречи\",\n  \"description_kk\": \"Кездесулер\",\n  \"address\": \"Demo Street 1\",\n  \"capacity\": 30,\n  \"is_active\": true\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -232,7 +256,7 @@
         "url": "{{base_url}}/api/venues/v1/venues/{{venues_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"name_en\": \"Community room\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -295,7 +319,7 @@
         "url": "{{base_url}}/api/venues/v1/closures",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"venue\": \"{{venues_id}}\",\n  \"starts_at\": \"{{closure_start}}\",\n  \"ends_at\": \"{{closure_end}}\",\n  \"reason_en\": \"Maintenance\",\n  \"reason_ru\": \"Обслуживание\",\n  \"reason_kk\": \"Қызмет көрсету\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -340,7 +364,7 @@
         "url": "{{base_url}}/api/venues/v1/closures/{{closures_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"venue\": \"{{venues_id}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -403,7 +427,7 @@
         "url": "{{base_url}}/api/events/v1/events",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"venue\": \"{{venues_id}}\",\n  \"title_en\": \"Workshop\",\n  \"title_ru\": \"Практикум\",\n  \"title_kk\": \"Тәжірибелік сабақ\",\n  \"description_en\": \"Learn together\",\n  \"description_ru\": \"Учимся вместе\",\n  \"description_kk\": \"Бірге үйренеміз\",\n  \"starts_at\": \"{{event_start}}\",\n  \"ends_at\": \"{{event_end}}\",\n  \"capacity\": 20\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -448,7 +472,7 @@
         "url": "{{base_url}}/api/events/v1/events/{{events_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"venue\": \"{{venues_id}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -511,7 +535,7 @@
         "url": "{{base_url}}/api/bookings/v1/bookings",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"event\": \"{{events_id}}\",\n  \"quantity\": 1\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -556,7 +580,7 @@
         "url": "{{base_url}}/api/bookings/v1/bookings/{{bookings_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"quantity\": 2\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -619,7 +643,7 @@
         "url": "{{base_url}}/api/reviews/v1/reviews",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"event\": \"{{events_id}}\",\n  \"rating\": 5,\n  \"body_en\": \"Useful\",\n  \"body_ru\": \"Полезно\",\n  \"body_kk\": \"Пайдалы\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -664,7 +688,7 @@
         "url": "{{base_url}}/api/reviews/v1/reviews/{{reviews_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"rating\": 4\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -709,7 +733,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"email\": \"newreader@example.com\",\n  \"first_name\": \"Demo\",\n  \"last_name\": \"Reader\",\n  \"password\": \"{{password}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -736,14 +760,25 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"email\": \"reader@example.com\",\n  \"password\": \"{{password}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
             }
           }
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { pm.collectionVariables.set(\"access_token\", pm.response.headers.get(\"X-Access-Token\")); pm.collectionVariables.set(\"refresh_token\", pm.response.headers.get(\"X-Refresh-Token\")); }"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "verification-request",
@@ -790,7 +825,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"token\": \"{{verification_token}}\"\n}",
           "options": {
             "raw": {
               "language": "json"

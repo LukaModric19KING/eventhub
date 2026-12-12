@@ -52,6 +52,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ["first_name", "last_name"]
 
     class Meta:
+        verbose_name = _("User")
+        verbose_name_plural = _("Users")
         ordering = ["email", "pk"]
         constraints = [
             models.UniqueConstraint(

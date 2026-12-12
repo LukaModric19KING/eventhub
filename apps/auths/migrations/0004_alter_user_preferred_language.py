@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auths', '0003_alter_user_options'),
+        ("auths", "0003_alter_user_options"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='preferred_language',
-            field=models.CharField(choices=[('EN', 'English'), ('RU', 'Russian'), ('KZ', 'Kazakh')], default='EN', max_length=2, verbose_name='Preferred language'),
+            model_name="user",
+            name="preferred_language",
+            field=models.CharField(
+                choices=[("EN", "English"), ("RU", "Russian"), ("KZ", "Kazakh")],
+                default="EN",
+                max_length=2,
+                verbose_name="Preferred language",
+            ),
         ),
     ]

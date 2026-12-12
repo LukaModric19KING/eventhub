@@ -1,0 +1,1 @@
+{% extends "admin/base.html" %}{% load unfold %}{% block content %}<div class="grid grid-cols-3 gap-4">{% for label,value in cards %}{% component "unfold/components/card.html" with title=label %}{{ value }}{% endcomponent %}{% endfor %}</div>{% for row in event_counts %}<p>{{ row.status }}: {{ row.count }}</p>{% endfor %}{% endblock %}

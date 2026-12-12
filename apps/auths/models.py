@@ -40,7 +40,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         KZ = "KZ", _("Kazakh")
 
     preferred_language = models.CharField(
-        max_length=2, choices=Language.choices, default=Language.EN
+        _("Preferred language"), max_length=2, choices=Language.choices, default=Language.EN
     )
     email_verified_at = models.DateTimeField(_("Email verified at"), null=True, blank=True)
     verification_reminder_sent_at = models.DateTimeField(

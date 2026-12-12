@@ -16,6 +16,8 @@ class LocalizedSerializer(serializers.ModelSerializer):
             "owner_id",
             getattr(instance, "organizer_id", getattr(instance, "author_id", None)),
         )
+        if owner_id is None and hasattr(instance, "venue"):
+            owner_id = instance.venue.owner_id
         editor = (
             request
             and request.user.is_authenticated

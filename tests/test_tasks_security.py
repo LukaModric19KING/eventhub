@@ -25,6 +25,7 @@ from apps.reviews.tasks import notify_low_rating, send_review_digest
 from apps.security import consume_verification, digest, issue_verification, rate_limit, redis_client
 from apps.venues.models import VenueClosure
 from apps.venues.tasks import notify_closure_created, remind_upcoming_closures
+from tests.utils import require_isolated_services
 
 
 @override_settings(
@@ -32,6 +33,7 @@ from apps.venues.tasks import notify_closure_created, remind_upcoming_closures
 )
 class TaskSecurityTests(TestCase):
     def setUp(self):
+        require_isolated_services()
         client = redis_client()
         for key in client.scan_iter(match="eventhub:rate:*"):
             client.delete(key)
@@ -214,3 +216,31 @@ class TaskSecurityTests(TestCase):
         self.assertEqual(len(CELERY_BEAT_SCHEDULE), 5)
         for schedule in CELERY_BEAT_SCHEDULE.values():
             self.assertIn(schedule["task"], app.tasks)
+
+    def test_delayed_event_task_reports_current_database_status(self):
+        Event.objects.filter(pk=self.event.pk).update(status=Event.Status.CANCELLED)
+        notify_event_change.run(self.event.pk, "COMPLETED")
+        self.assertTrue(mail.outbox)
+        self.assertIn("Cancelled", mail.outbox[-1].body)
+        self.assertNotIn("Completed", mail.outbox[-1].body)
+
+    def test_http_rate_limit_returns_retry_after(self):
+        client = APIClient()
+        client.force_authenticate(self.owner)
+        for _ in range(10):
+            response = client.post(
+                "/api/bookings/v1/bookings", {"event": self.event.pk, "quantity": 1}
+            )
+            self.assertIn(response.status_code, [201, 409])
+        response = client.post("/api/bookings/v1/bookings", {"event": self.event.pk, "quantity": 1})
+        self.assertEqual(response.status_code, 429)
+        self.assertGreaterEqual(int(response["Retry-After"]), 1)
+
+    def test_service_cleanup_refuses_non_test_settings(self):
+        from django.core.exceptions import ImproperlyConfigured
+
+        from tests.utils import require_isolated_services
+
+        with override_settings(ISOLATED_TEST_SERVICES=False):
+            with self.assertRaises(ImproperlyConfigured):
+                require_isolated_services()

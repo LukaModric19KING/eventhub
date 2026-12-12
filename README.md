@@ -19,7 +19,7 @@ python manage.py migrate
 python manage.py seed
 python manage.py createsuperuser
 python manage.py runserver 127.0.0.1:8001
-python manage.py test tests
+DJANGO_SETTINGS_MODULE=settings.env.test python manage.py test tests  # start Redis first
 ruff check .
 ```
 
@@ -28,8 +28,8 @@ EVENTHUB_ENV_ID selects SQLite local or PostgreSQL production. Production databa
 configuration uses EVENTHUB_DB_NAME/USER/PASSWORD/HOST/PORT. Production deployment is
 not tested. All service email defaults to the console; no real SMTP or credentials.
 Admin registers every model with Unfold, search, filters and related loading. Business
-records are read-only in admin so state/capacity rules cannot be bypassed; use the API
-for transactional writes. User management remains available to superusers.
+forms are read-only in admin; verified superusers have publish/cancel actions using the
+same transactional services. Use the API for other business writes. User management remains available to superusers.
 
 ## API
 
@@ -197,3 +197,11 @@ The required team of exactly five real students, shared spreadsheet, KBTU email 
 instructor team-lead permissions, actual Actarum activity, late/solo permission and defense
 cannot be satisfied by code. No membership, approval, dates or activity has been invented.
 GitHub publication requires verified ownership and explicit approval; no remote push occurred.
+
+Admin forbids deletion of any superuser and rejects demotion/deactivation of the last
+superuser (with a locked save guard). API deletion separately allows safe deletion when
+another superuser remains. `manage.py test` selects isolated service settings automatically;
+explicit Django settings remain respected and service tests refuse unsafe default settings.
+Event status notifications render current database state, so delayed tasks cannot claim
+a stale publish/completion status. Periodic completion takes the same venue/event locks
+as cancellation and queues only rows actually transitioned.

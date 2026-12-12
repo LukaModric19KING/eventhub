@@ -22,7 +22,7 @@ def notify_event_change(event_id: int, change: str) -> None:
     recipients = User.objects.filter(pk__in=user_ids) | User.objects.filter(pk=event.organizer_id)
     for user in recipients.distinct():
         with translation.override(LANGUAGE_CODES.get(user.preferred_language, "en")):
-            label = dict(Event.Status.choices).get(change, change)
+            label = event.get_status_display()
             notify(
                 user,
                 _("Event status updated"),
@@ -34,16 +34,25 @@ def notify_event_change(event_id: int, change: str) -> None:
 
 @shared_task
 def complete_finished_events() -> int:
-    with transaction.atomic():
-        ids = list(
-            Event.objects.filter(
-                status=Event.Status.PUBLISHED, ends_at__lte=timezone.now()
-            ).values_list("pk", flat=True)
-        )
-        count = Event.objects.filter(pk__in=ids, status=Event.Status.PUBLISHED).update(
-            status=Event.Status.COMPLETED
-        )
-        for pk in ids:
-            queue(notify_event_change, pk, Event.Status.COMPLETED)
-        transaction.on_commit(invalidate_public)
+    from apps.events.services import lock_event
+
+    count = 0
+    ids = list(
+        Event.objects.filter(
+            status=Event.Status.PUBLISHED, ends_at__lte=timezone.now()
+        ).values_list("pk", flat=True)
+    )
+    for event_id in ids:
+        with transaction.atomic():
+            try:
+                event = lock_event(event_id)
+            except Event.DoesNotExist:
+                continue
+            if event.status != Event.Status.PUBLISHED or event.ends_at > timezone.now():
+                continue
+            event.status = Event.Status.COMPLETED
+            event.save(update_fields=["status"])
+            queue(notify_event_change, event.pk, Event.Status.COMPLETED)
+            transaction.on_commit(invalidate_public)
+            count += 1
     return count

@@ -348,3 +348,9 @@ msgstr "Отменить выбранные"
 
 msgid "Published events"
 msgstr "Опубликованные мероприятия"
+
+msgid "The last superuser cannot be demoted or deactivated."
+msgstr "Нельзя понизить права или отключить последнего суперпользователя."
+
+msgid "Superusers cannot be deleted in admin."
+msgstr "Суперпользователей нельзя удалять через админку."

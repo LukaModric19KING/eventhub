@@ -348,3 +348,9 @@ msgstr "Таңдалғандардан бас тарту"
 
 msgid "Published events"
 msgstr "Жарияланған іс-шаралар"
+
+msgid "The last superuser cannot be demoted or deactivated."
+msgstr "Соңғы суперпайдаланушының құқықтарын төмендетуге немесе оны өшіруге болмайды."
+
+msgid "Superusers cannot be deleted in admin."
+msgstr "Суперпайдаланушыларды әкімші панелінде жоюға болмайды."

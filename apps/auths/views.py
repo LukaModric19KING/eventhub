@@ -26,6 +26,10 @@ class VerificationSerializer(serializers.Serializer):
     token = serializers.CharField(max_length=256)
 
 
+class PasswordConfirmationSerializer(serializers.Serializer):
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+
 class UserViewSet(ViewSet):
     permission_classes = [UserPermission]
 
@@ -88,8 +92,12 @@ class UserViewSet(ViewSet):
 
     def destroy(self, request, pk=None) -> Response:
         user = self.object(request, pk)
-        if not request.user.is_staff and not user.check_password(request.data.get("password", "")):
-            raise PermissionDenied(_("Password confirmation is required."))
+        if not request.user.is_staff:
+            password = validated(PasswordConfirmationSerializer(data=request.data)).validated_data[
+                "password"
+            ]
+            if not user.check_password(password):
+                raise PermissionDenied(_("Password confirmation is required."))
         try:
             with transaction.atomic():
                 # Lock all superusers consistently so concurrent deletes keep at least one.

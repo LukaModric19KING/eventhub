@@ -9,6 +9,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import GroupAdmin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group
+from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest
@@ -55,8 +56,30 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     actions = ["activate", "deactivate"]
 
     def save_model(self, request: HttpRequest, obj: User, form, change: bool) -> None:
-        super().save_model(request, obj, form, change)
-        transaction.on_commit(lambda: invalidate_language(obj.pk))
+        with transaction.atomic():
+            superusers = list(
+                User.objects.select_for_update().filter(is_superuser=True).order_by("pk")
+            )
+            if len(superusers) == 1 and superusers[0].pk == obj.pk:
+                if not (obj.is_superuser and obj.is_staff and obj.is_active):
+                    raise PermissionDenied(
+                        _("The last superuser cannot be demoted or deactivated.")
+                    )
+            super().save_model(request, obj, form, change)
+            transaction.on_commit(lambda: invalidate_language(obj.pk))
+
+    def has_delete_permission(self, request: HttpRequest, obj: User | None = None) -> bool:
+        return super().has_delete_permission(request, obj) and not (obj and obj.is_superuser)
+
+    def delete_model(self, request: HttpRequest, obj: User) -> None:
+        if obj.is_superuser:
+            raise PermissionDenied(_("Superusers cannot be deleted in admin."))
+        super().delete_model(request, obj)
+
+    def delete_queryset(self, request: HttpRequest, queryset: QuerySet[User]) -> None:
+        if queryset.filter(is_superuser=True).exists():
+            raise PermissionDenied(_("Superusers cannot be deleted in admin."))
+        super().delete_queryset(request, queryset)
 
     def get_queryset(self, request: HttpRequest) -> QuerySet[User]:
         return super().get_queryset(request).annotate(total_posts=Count("events", distinct=True))

@@ -11,7 +11,8 @@ from apps.auths.models import User
 from apps.bookings.models import Booking
 from apps.events.models import Event
 from apps.reviews.models import Review
-from apps.venues.models import Venue
+from apps.venues.models import Venue, VenueClosure
+from tests.utils import require_isolated_services
 
 
 @override_settings(
@@ -19,6 +20,7 @@ from apps.venues.models import Venue
 )
 class WorkflowTests(TestCase):
     def setUp(self):
+        require_isolated_services()
         from django.core.cache import cache
 
         from apps.security import redis_client
@@ -345,3 +347,45 @@ class WorkflowTests(TestCase):
         self.assertEqual(response.status_code, 302)
         draft.refresh_from_db()
         self.assertEqual(draft.status, "PUBLISHED")
+
+    def test_admin_cannot_delete_or_demote_last_superuser(self):
+        admin = User.objects.create_superuser(
+            "administrator@example.com", "Strong-local-947!", first_name="Demo", last_name="Admin"
+        )
+        self.client.force_authenticate(None)
+        self.client.force_login(admin)
+        response = self.client.post(f"/admin/auths/user/{admin.pk}/delete/", {"post": "yes"})
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(User.objects.filter(pk=admin.pk, is_superuser=True).exists())
+        response = self.client.post(
+            f"/admin/auths/user/{admin.pk}/change/",
+            {
+                "email": admin.email,
+                "first_name": admin.first_name,
+                "last_name": admin.last_name,
+                "preferred_language": "EN",
+                "is_active": "on",
+                "is_staff": "on",
+                "_save": "Save",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        admin.refresh_from_db()
+        self.assertTrue(admin.is_superuser)
+
+    def test_closure_editor_receives_all_translation_fields(self):
+        self.auth(self.owner)
+        closure = VenueClosure.objects.first()
+        response = self.client.get(f"/api/venues/v1/closures/{closure.pk}")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["reason_ru"], "Техническое обслуживание")
+        self.assertEqual(response.data["reason_kk"], "Техникалық қызмет көрсету")
+
+    def test_profile_delete_rejects_non_object_json(self):
+        self.auth(self.other)
+        for payload in [[], ["password"], "password", 123]:
+            with self.subTest(payload=payload):
+                response = self.client.delete(
+                    f"/api/auths/v1/users/{self.other.pk}", data=payload, format="json"
+                )
+                self.assertEqual(response.status_code, 400)

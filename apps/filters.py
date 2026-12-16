@@ -13,10 +13,19 @@ from apps.reviews.models import MAX_RATING, MIN_RATING
 SEARCH_LENGTH = 200
 
 
+class PaginationIntegerField(serializers.IntegerField):
+    """Keep validation consistent with DRF's raw page-number parsing."""
+
+    def to_internal_value(self, data: Any) -> int:
+        if isinstance(data, str) and not data.isdecimal():
+            self.fail("invalid")
+        return super().to_internal_value(data)
+
+
 class CollectionQuerySerializer(serializers.Serializer):
     format = serializers.ChoiceField(choices=["json", "api"], required=False)
-    page = serializers.IntegerField(min_value=1, required=False)
-    page_size = serializers.IntegerField(min_value=1, max_value=MAX_PAGE_SIZE, required=False)
+    page = PaginationIntegerField(min_value=1, required=False)
+    page_size = PaginationIntegerField(min_value=1, max_value=MAX_PAGE_SIZE, required=False)
 
     def to_internal_value(self, data: Any) -> dict:
         # Query parameters are values, not HTML checkboxes: an omitted boolean

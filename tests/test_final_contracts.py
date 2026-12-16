@@ -58,6 +58,12 @@ class FinalContractTests(TestCase):
         self.assertEqual(response["Content-Type"], "application/json")
         self.assertEqual(response.data["count"], 1)
 
+    def test_pagination_rejects_decimal_integer_spellings(self):
+        for query in ["page=1.0", "page_size=1.0"]:
+            with self.subTest(query=query):
+                response = self.client.get("/api/events/v1/events?" + query)
+                self.assertEqual(response.status_code, 400, response.data)
+
     def test_new_query_errors_follow_anonymous_language(self):
         for language, expected in [
             ("en", "Unknown query parameter."),

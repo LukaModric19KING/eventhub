@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 from django.core.management.base import BaseCommand
@@ -7,7 +7,8 @@ from django.utils import timezone
 
 from apps.auths.models import User
 from apps.bookings.models import Booking
-from apps.events.models import Event
+from apps.cache import invalidate_public
+from apps.events.models import Event, Topic
 from apps.reviews.models import Review
 from apps.venues.models import Venue, VenueClosure
 
@@ -123,11 +124,26 @@ class Command(BaseCommand):
                 "body_kk": "Түсінікті және пайдалы.",
             },
         )
+        topics = {}
+        for slug, names in [
+            ("web", ("Web development", "Веб-разработка", "Веб-әзірлеу")),
+            ("python", ("Python", "Python", "Python")),
+            ("community", ("Community", "Сообщество", "Қауымдастық")),
+        ]:
+            topics[slug], _created = Topic.objects.get_or_create(
+                slug=slug,
+                defaults=dict(zip(["name_en", "name_ru", "name_kk"], names)),
+            )
+        future.topics.add(topics["web"], topics["community"])
+        past.topics.add(topics["python"], topics["community"])
+        transaction.on_commit(invalidate_public)
         self.stdout.write(
-            self.style.SUCCESS("Demo users, venues, closure, events, bookings and review ready.")
+            self.style.SUCCESS(
+                "Demo users, venues, closure, events, topics, bookings and review ready."
+            )
         )
 
-    def user(self, email: str, first: str, last: str, verified) -> User:
+    def user(self, email: str, first: str, last: str, verified: datetime | None) -> User:
         user = User.objects.filter(email=email).first()
         if user is None:
             user = User.objects.create_user(

@@ -7,6 +7,20 @@ must understand and be able to defend the code. Commits use a local development 
 
 ![ER diagram](docs/erd.svg)
 
+## Final examination
+
+Ready-to-download deliverables: [presentation PDF](docs/final/EventHub_Final_Presentation_EN.pdf),
+[editable PowerPoint](docs/final/EventHub_Final_Presentation_EN.pptx),
+[Russian preparation guide](docs/final/EventHub_Final_Defense_RU.pdf), and
+[English speaking script](docs/final/EventHub_Final_Script_EN.pdf).
+
+The `final` branch extends the retained `midterm` and `endterm` work. Start with
+[final changes and rubric evidence](docs/final-requirements.md), the
+[English presentation script](docs/final-script-en.md), the
+[Russian code/defense guide](docs/final-defense-ru.md) and the
+[demo walkthrough](docs/final-demo.md). The project remains an API; it has a
+configured admin and DRF browsable pages, without a separate public frontend.
+
 ## Setup (Python 3.12)
 
 ```sh
@@ -49,10 +63,15 @@ Never use demo credentials outside a disposable local installation.
 | Venue | `/api/venues/v1/venues`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | Active venues public |
 | VenueClosure | `/api/venues/v1/closures`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | Related owner/organizer/staff read |
 | Event | `/api/events/v1/events`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | `/{id}/publish`, `/cancel` POST; `/availability`, `/ratings` GET |
+| Topic | `/api/events/v1/topics`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | Public reads; staff writes; referenced topics cannot be deleted |
 | Booking | `/api/bookings/v1/bookings`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | `/{id}/confirm`, `/cancel` POST |
 | Review | `/api/reviews/v1/reviews`: GET/POST | `/{id}` GET/PATCH/PUT/DELETE | Per-event ratings above |
 
-Lists use deterministic ordering and 20/page (User list is staff-only, unpaginated).
+All collections, including the staff-only User list, use deterministic ordering and
+the custom paginator: 20/page, `page_size` 1–100. Responses contain `count`, `next`,
+`previous`, `results`, `page_size` and `total_pages`. Every model has separate
+read and write serializers; nested foreign keys, topics and computed statistics
+are read-only. Writable FK IDs remain compatible with the earlier API.
 Create returns 201, read/change 200, delete 204, invalid input 400, unauthenticated 401,
 forbidden 403, hidden/invalid identifier 404, business conflict/protected delete 409,
 sensitive Redis service outage 503. Resource PUT requires complete writable fields;
@@ -65,6 +84,7 @@ are stable; `status_label` is localized. No public nested emails or password has
 | Venues | Active public; inactive owner/staff | Owner/staff; owner set from request |
 | Closures | Related venue owner/organizer/staff | Venue owner/staff |
 | Events | Published/completed public; organizer/staff/booker can see related private history | Verified venue owner/staff creates; organizer/staff mutates drafts; publish/cancel are separate validated transitions |
+| Topics | Public | Staff only; unique slug, three required names; remove draft associations before deleting a referenced topic |
 | Bookings | Booking user/staff only | Verified user creates; owner/staff changes pending quantity or confirms/cancels; deletes terminal bookings only, preserving review evidence |
 | Reviews | Completed-event reviews public; staff sees all | Confirmed attendee after completion creates; author updates/deletes; staff moderates |
 
@@ -94,6 +114,36 @@ published/cancelled/completed records preserve their history. Event cancellation
 active bookings and queues notifications after commit. Events with bookings/reviews and
 referenced users/venues use PROTECT; delete drafts/unreferenced records to demonstrate CRUD.
 
+Topics are optional on event writes: `"topics": [<topic_id>, ...]`. They classify
+events without adding another Django app. Assignment and deletion lock Topic rows
+inside a transaction. Published/cancelled/completed event topics remain immutable.
+The seven-model ERD has an auto-created Event–Topic join table.
+
+### Validated GET filters
+
+Every list accepts `page`, `page_size`, and DRF `format=json`/`format=api`.
+Unknown, repeated or malformed parameters return 400 instead of silently being
+ignored. Invalid page numbers return 404 when they exceed the result set.
+Visibility restrictions apply before user-supplied filters.
+
+| Collection | Additional parameters |
+|---|---|
+| Users (staff) | `search`, `is_active`, `preferred_language=EN/RU/KZ` |
+| Venues | `search`, `is_active`, `min_capacity` |
+| Closures | `search`, `venue`, `starts_after`, `starts_before` |
+| Events | `search`, `venue`, `status`, `starts_after`, `starts_before`, `topic` (slug), `min_available`, `ordering=starts_at/-starts_at/-average_rating` |
+| Topics | `search` |
+| Bookings | `event`, `status` |
+| Reviews | `search`, `event`, `min_rating`, `max_rating` |
+
+Search includes the stored translations. Event reads include localized topics,
+safe organizer/venue summaries, `reserved_seats`, `available_seats`,
+`reviews_count`, and nullable `average_rating`. Independent correlated SQL
+subqueries avoid multiplying booking sums across multiple topics/reviews.
+`select_related` and `prefetch_related` keep the anonymous paginated event list
+at three SQL queries in the tested 1-event/10-event cases; this is a tested query
+count, not a load benchmark or guarantee for arbitrary pages/roles.
+
 Reservations count confirmed seats plus unexpired pending seats. A hold lasts 15 minutes;
 expired holds do not consume capacity even before beat, and stale rows are expired before
 new reservations. Only one pending/confirmed booking per user/event is permitted by a
@@ -118,11 +168,13 @@ celery -A settings worker --pool=solo --loglevel=info
 celery -A settings beat --loglevel=info
 ```
 
-Redis defaults: cache DB2, broker/results DB3, token/rate DB4, queue eventhub-coursework.
-BLOG uses DB0; tests use isolated DB12/13/14 and queue eventhub-tests. Set project-prefixed
-URLs in settings/.env. Result TTL is 300 seconds. Public venue/event lists cache for
+Redis defaults: cache DB 2, broker/results DB 3, token/rate DB 4, queue eventhub-coursework.
+BLOG uses DB 0; tests use isolated DB 12/13/14 and queue eventhub-tests. Set project-prefixed
+URLs in settings/.env. Result TTL is 300 seconds. Public venue/topic lists cache for
 120 seconds by resource/language/query hash and generation; mutations invalidate the
 generation on commit. Private/editor responses are never shared in the public cache.
+Event discovery is calculated live: a pending hold may expire as time passes
+without a database write, so a 120-second event-list cache could report stale seats.
 Public cache outage falls back to DB; language cache falls back to stored preference.
 Language keys `eventhub:lang:<user_id>` expire after 300 seconds and invalidate on change.
 Verification tokens are random, stored under a SHA256 token key for 900 seconds, atomically
@@ -177,6 +229,8 @@ python manage.py compilemessages --ignore=.venv
 DJANGO_SETTINGS_MODULE=settings.env.test python manage.py test tests
 # Optional disposable PostgreSQL: role coursework, port5491, database eventhub_verify
 DJANGO_SETTINGS_MODULE=settings.env.postgres_test python manage.py test tests
+# Override port for another disposable cluster:
+EVENTHUB_TEST_DB_PORT=5492 DJANGO_SETTINGS_MODULE=settings.env.postgres_test python manage.py test tests
 python manage.py check
 python manage.py makemigrations --check --dry-run
 ruff check .
@@ -193,8 +247,9 @@ evidence lives in the outer workspace work/status; no private logs are published
 
 ## Human course requirements
 
-The required team of exactly five real students, shared spreadsheet, KBTU email verification,
-instructor team-lead permissions, actual Actarum activity, late/solo permission and defense
+The Endterm team requirement (five students), the final instruction (4–5 students),
+shared spreadsheet, KBTU email verification, instructor team-lead permissions,
+actual Actarum activity/screen recordings, individual/late permission and defense
 cannot be satisfied by code. No membership, approval, dates or activity has been invented.
 GitHub repository: https://github.com/LukaModric19KING/eventhub. Publication is authorized by its owner; course acceptance remains a separate human requirement.
 

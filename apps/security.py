@@ -1,11 +1,13 @@
 import hashlib
 import secrets
 from functools import wraps
+from typing import Any, Callable
 
 from redis import Redis
 from redis.exceptions import RedisError
 
 from rest_framework.exceptions import NotAuthenticated, Throttled, ValidationError
+from rest_framework.request import Request
 
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
@@ -38,7 +40,9 @@ def digest(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def rate_limit(*, scope: str, limit: int, period: int):
+def rate_limit(
+    *, scope: str, limit: int, period: int
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Atomic fixed-window limit; period is seconds (1=second, 60=minute)."""
     if (
         scope not in {"user", "ip", "user_or_ip"}
@@ -49,9 +53,9 @@ def rate_limit(*, scope: str, limit: int, period: int):
     ):
         raise ValueError("Invalid rate limit configuration.")
 
-    def decorate(function):
+    def decorate(function: Callable[..., Any]) -> Callable[..., Any]:
         @wraps(function)
-        def wrapped(view, request, *args, **kwargs):
+        def wrapped(view: Any, request: Request, *args: Any, **kwargs: Any) -> Any:
             authenticated = request.user.is_authenticated
             if scope == "user" and not authenticated:
                 raise NotAuthenticated

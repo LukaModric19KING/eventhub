@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "EventHub",
-    "description": "Use README input examples. Set local variables; no stored credentials.",
+    "description": "EventHub final API. Use individual requests with appropriate user roles and record states; this is not an ordered destructive collection runner. Follow docs/final-demo.md. No real credentials or tokens are included.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -63,6 +63,10 @@
     },
     {
       "key": "closure_end",
+      "value": ""
+    },
+    {
+      "key": "topics_id",
       "value": ""
     }
   ],
@@ -413,7 +417,7 @@
         "url": "{{base_url}}/api/events/v1/events",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"venue\": \"{{venues_id}}\",\n  \"title_en\": \"Workshop\",\n  \"title_ru\": \"Практикум\",\n  \"title_kk\": \"Тәжірибелік сабақ\",\n  \"description_en\": \"Learn together\",\n  \"description_ru\": \"Учимся вместе\",\n  \"description_kk\": \"Бірге үйренеміз\",\n  \"starts_at\": \"{{event_start}}\",\n  \"ends_at\": \"{{event_end}}\",\n  \"capacity\": 20\n}",
+          "raw": "{\n  \"venue\": \"{{venues_id}}\",\n  \"title_en\": \"Workshop\",\n  \"title_ru\": \"Практикум\",\n  \"title_kk\": \"Тәжірибелік сабақ\",\n  \"description_en\": \"Learn together\",\n  \"description_ru\": \"Учимся вместе\",\n  \"description_kk\": \"Бірге үйренеміз\",\n  \"starts_at\": \"{{event_start}}\",\n  \"ends_at\": \"{{event_end}}\",\n  \"capacity\": 20,\n  \"topics\": [\n    \"{{topics_id}}\"\n  ]\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -999,6 +1003,370 @@
           }
         }
       }
+    },
+    {
+      "name": "GET topics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST topics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Requires staff JWT. Expected positive-path response: 201. Choose a suitable disposable record.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slug\": \"demo-topic\",\n  \"name_en\": \"Demo topic\",\n  \"name_ru\": \"Демонстрационная тема\",\n  \"name_kk\": \"Көрсетілім тақырыбы\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { pm.collectionVariables.set(\"topics_id\", pm.response.json().id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET topics/{{topics_id}}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics/{{topics_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH topics/{{topics_id}}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics/{{topics_id}}",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Requires staff JWT. Expected positive-path response: 200. Choose a suitable disposable record.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name_en\": \"Updated demo topic\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT topics/{{topics_id}}",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics/{{topics_id}}",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Requires staff JWT. Expected positive-path response: 200. Choose a suitable disposable record.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slug\": \"demo-topic\",\n  \"name_en\": \"Demo topic\",\n  \"name_ru\": \"Демонстрационная тема\",\n  \"name_kk\": \"Көрсетілім тақырыбы\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE topics/{{topics_id}}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics/{{topics_id}}",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Requires staff JWT. Expected positive-path response: 204. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discover events by topic and available seats",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/events?topic=web&min_available=2&page_size=5&ordering=starts_at",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search translated topics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/topics?search=Python&page_size=5",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order completed events by rating",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/events?status=COMPLETED&ordering=-average_rating",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject repeated query parameters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/events?topic=web&topic=python",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 400. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DRF JSON output override",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/events/v1/events?format=json&topic=web",
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "Expected positive-path response: 200. Choose a suitable disposable record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ Follow instructor disclosure rules and obtain permission for individual/late wor
 
 1. Trace manage.py → conf → environment/base; explain the custom auth model label.
 2. Explain why email normalizes before uniqueness checks and password hashing uses the manager.
-3. Draw the six-model/five-app diagram; explain PROTECT, CASCADE and the review uniqueness rule.
+3. Draw the seven-model/five-app diagram; explain PROTECT, CASCADE, Event–Topic M2M and the review uniqueness rule.
 4. Demonstrate owner/other/staff requests; locate both custom permission methods and explicit object checks.
 5. Explain how a transaction and PostgreSQL venue/event locks prevent last-seat overselling.
 6. Explain why expired pending holds do not count even when beat is stopped.
@@ -18,3 +18,7 @@ Follow instructor disclosure rules and obtain permission for individual/late wor
 13. Modify a business test, predict its result and rerun it on a disposable DB.
 
 Do not claim team contributions, Actarum actions or instructor approval without real evidence.
+
+Final-specific preparation: [new features and code questions in Russian](final-defense-ru.md),
+[English script](final-script-en.md), [step-by-step demo](final-demo.md),
+[rubric and evidence](final-requirements.md).

@@ -8,7 +8,7 @@ from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 from apps.admin_common import SafeBusinessAdmin
-from apps.events.models import Event
+from apps.events.models import Event, Topic
 from apps.events.services import transition_event
 
 
@@ -23,7 +23,17 @@ class EventAdmin(SafeBusinessAdmin):
     fieldsets = [
         (
             _("Event"),
-            {"fields": ["organizer", "venue", "starts_at", "ends_at", "capacity", "status"]},
+            {
+                "fields": [
+                    "organizer",
+                    "venue",
+                    "topics",
+                    "starts_at",
+                    "ends_at",
+                    "capacity",
+                    "status",
+                ]
+            },
         ),
         (_("English"), {"fields": ["title_en", "description_en"], "classes": ["tab"]}),
         (_("Russian"), {"fields": ["title_ru", "description_ru"], "classes": ["tab"]}),
@@ -49,3 +59,16 @@ class EventAdmin(SafeBusinessAdmin):
     @action(description=_("Cancel selected"), permissions=["transition"])
     def cancel_selected(self, request: HttpRequest, queryset: QuerySet[Event]) -> None:
         self.transition_selected(request, queryset, Event.Status.CANCELLED)
+
+
+@admin.register(Topic)
+class TopicAdmin(SafeBusinessAdmin):
+    list_display = ["slug", "name_en", "name_ru", "name_kk"]
+    search_fields = ["slug", "name_en", "name_ru", "name_kk"]
+    ordering = ["slug", "pk"]
+    fieldsets = [
+        (_("Topic"), {"fields": ["slug"]}),
+        (_("English"), {"fields": ["name_en"], "classes": ["tab"]}),
+        (_("Russian"), {"fields": ["name_ru"], "classes": ["tab"]}),
+        (_("Kazakh"), {"fields": ["name_kk"], "classes": ["tab"]}),
+    ]

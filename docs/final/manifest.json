@@ -1,0 +1,34 @@
+{
+  "verified_at_utc": "2026-12-16T22:15:38.365375+00:00",
+  "tested_source": "b9df79192bdc2d987b72d687a1b715767a93acb8",
+  "files": [
+    {
+      "name": "EventHub_Final_Defense_RU.pdf",
+      "bytes": 121625,
+      "sha256": "4ed1f5fe5791c1a99ed6a21e708e66b67aceabadcee34b6aa2cd7fd936f6a476",
+      "pages": 18
+    },
+    {
+      "name": "EventHub_Final_Presentation_EN.pdf",
+      "bytes": 333538,
+      "sha256": "d3e3dc63d11d50ccae647cf0718a6da8d2b377bacfe837a2227e1dae2ebf75ae",
+      "pages": 14
+    },
+    {
+      "name": "EventHub_Final_Presentation_EN.pptx",
+      "bytes": 81539,
+      "sha256": "054d40ae1ff6740d40e0bf1d386b7ea932a4ba1442f0713ef4dbc031c7f86265"
+    },
+    {
+      "name": "EventHub_Final_Script_EN.pdf",
+      "bytes": 71779,
+      "sha256": "8318121644fbc7e986a821424b1465dc9c10842ebc71bc1cd0b7156b6f729b13",
+      "pages": 3
+    }
+  ],
+  "native_powerpoint_ui_tested": false,
+  "presentation_slides": 14,
+  "editable_tables": 5,
+  "speaker_notes_slides": 14,
+  "guide_chapters": 15
+}

@@ -3,6 +3,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
+from apps.auths.models import User
 from apps.bookings.models import Booking
 from apps.common import assign, queue, save_clean
 from apps.events.models import Event
@@ -10,7 +11,7 @@ from apps.events.services import lock_event
 from apps.reviews.models import LOW_RATING, Review
 
 
-def save_review(user, data: dict, instance: Review | None = None) -> Review:
+def save_review(user: User, data: dict, instance: Review | None = None) -> Review:
     from apps.reviews.tasks import notify_low_rating
 
     with transaction.atomic():

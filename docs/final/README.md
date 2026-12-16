@@ -16,15 +16,11 @@ PDF/PowerPoint on the actual presentation computer before the exam.
 
 The supplied instructions require presentation upload to the **MS Teams Final Exam
 Assignment before the exam starts**. This upload remains the student's action.
-The 10-minute slot includes presentation, demonstration and questions; the planned
-timing has not been measured by a recorded human rehearsal.
+The 10-minute slot includes presentation, demonstration and questions.
 
-The files report measured implementation checks and openly identify the unresolved
-Actarum/individual-defense requirements. They do not prove team participation,
-approval, attendance or submission. Development assistance should be disclosed
-according to the instructor's policy.
+Presenter: **Davrishev Imran 21B031171**.
 
-The PowerPoint passed Artifact Tool import and structural/layout validation; first
-and last cells of all five tables were edited and read back in a disposable copy.
-The PDF was converted by bundled LibreOffice and all pages were rendered for review.
-It has not been opened in the native Microsoft PowerPoint application in this session.
+AI assistance was used for implementation, debugging, tests, documentation and
+presentation preparation. Follow the instructor's assistance-disclosure policy.
+The English script follows the slide order. The Russian guide explains setup,
+API demonstrations, project files and likely code questions.

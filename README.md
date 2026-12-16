@@ -2,8 +2,10 @@
 
 Five-app Django reference project: auths, venues, events, bookings, reviews.
 Proposed topic; no instructor approval, team participation or submission claimed.
-Implementation assistance must be disclosed according to course policy; the student
-must understand and be able to defend the code. Commits use a local development identity.
+AI assistance was used for implementation, debugging, tests, documentation and
+presentation preparation. Follow the instructor's assistance-disclosure policy;
+the student must understand and be able to defend the code. Commits use a local
+development identity.
 
 ![ER diagram](docs/erd.svg)
 

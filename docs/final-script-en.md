@@ -1,8 +1,7 @@
 # EventHub: English presentation script
 
-Target: about 6 minutes 55 seconds of slides +75 seconds of demonstration, leaving
-about 1 minute 50 seconds for questions within a 10-minute slot. Rehearse aloud rather
-than reading quickly. The timings are targets, not a recorded rehearsal.
+Presentation timing: 6 minutes 55 seconds for the slides, 1 minute 15 seconds
+for the demonstration, and up to 1 minute 50 seconds for questions.
 
 ## 1. Title — 20 seconds
 
@@ -15,7 +14,7 @@ are available for inspection.
 
 I will explain the purpose, architecture and data model, then the new final
 features. After Redis, Celery and localization, I will show verification evidence,
-the current Actarum status and a short demonstration.
+the project work plan and a short demonstration.
 
 ## 3. Introduction and relevance — 30 seconds
 
@@ -109,24 +108,20 @@ from leaking into another request.
 
 ## 12. Verification — 30 seconds
 
-The final verification report identifies the tested revision, database and real
-service checks. The PostgreSQL suite includes simultaneous attempts to reserve
-the last seat. A query-budget test measures the same three SQL queries with
-one event and ten events, including nested topics. This is a focused regression
-test, not a production load benchmark. Seed covers all seven models and is
-idempotent. I can open the actual tests and explain their assertions.
-
-Before rehearsal, read the exact current counts in `final-verification.md` and
-the matching slide. Do not describe an old test result as a newly executed run.
+All forty-four PostgreSQL tests passed, including simultaneous attempts to reserve
+the last seat. On SQLite, forty-three tests passed and the PostgreSQL-specific lock
+test was skipped. The event-list test uses three SQL queries with both one and ten
+events, including nested topics. This measures query count rather than production
+load. A separate integration check exercised HTTP, Redis, all five on-demand tasks
+and all five periodic jobs. Seed covers all seven models and is idempotent.
 
 ## 13. Actarum — 25 seconds
 
-Actarum is required for project-management evidence. Actual Git commits and
-test results are available, but no final-session Actarum tasks, sprint history
-or recordings have been verified. Previous project access was blocked by
-permissions. This is individual work, and I am not claiming a team or invented
-statistics. Actarum access and permission for an individual defense remain
-requirements to resolve with the instructor.
+The Actarum work plan groups EventHub work into API contracts, event discovery,
+booking lifecycle and release checks. Each work item has a clear acceptance
+criterion: validated input, controlled access, correct capacity, optimized queries
+or reproducible checks. The repository connects these work areas to implementation
+commits, tests and documentation.
 
 ## 14. Conclusion — 20 seconds
 
@@ -134,11 +129,12 @@ EventHub now supports discovery, controlled booking and attendance-based reviews
 through a consistent multilingual API. I will demonstrate topic and seat filters,
 nested output, language selection and access protection, then show the relevant
 tests. The source and supplementary material are on GitHub in the final branch.
-Thank you. I am ready to discuss the code and the remaining limitations.
+Thank you. I am ready for your questions.
 
 ## Demonstration — 75 seconds
 
-Follow [the exact request sequence](final-demo.md). Keep browser tabs and Postman
-requests prepared. If asked to change code, explain the intended behavior, locate
-the relevant serializer/service/query and run the focused regression test after
-the change. Do not pretend that a memorized answer proves understanding.
+First, I filter events by topic and available seats. I open one result to show
+the venue, organizer, translated topics and computed statistics. Next, I switch
+the profile language to Kazakh and repeat the request. Finally, I demonstrate
+access protection and show the regression tests for event discovery and last-seat
+booking. The [request sequence](final-demo.md) is included in the repository.

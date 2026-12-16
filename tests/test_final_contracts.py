@@ -58,6 +58,19 @@ class FinalContractTests(TestCase):
         self.assertEqual(response["Content-Type"], "application/json")
         self.assertEqual(response.data["count"], 1)
 
+    def test_new_query_errors_follow_anonymous_language(self):
+        for language, expected in [
+            ("en", "Unknown query parameter."),
+            ("ru", "Неизвестный параметр запроса."),
+            ("kk", "Сұраудың белгісіз параметрі."),
+        ]:
+            with self.subTest(language=language):
+                response = self.client.get(
+                    "/api/events/v1/events?unexpected=1", HTTP_ACCEPT_LANGUAGE=language
+                )
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(str(response.data["unexpected"][0]), expected)
+
     def test_filters_search_translations_and_validate_date_order(self):
         response = self.client.get("/api/events/v1/events?search=Практикум&status=PUBLISHED")
         self.assertEqual(response.status_code, 200)

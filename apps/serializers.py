@@ -1,12 +1,14 @@
 from rest_framework import serializers
 
+from django.db.models import Model
+
 from apps.i18n import local_value
 
 
 class LocalizedSerializer(serializers.ModelSerializer):
     localized_fields: tuple[str, ...] = ()
 
-    def to_representation(self, instance) -> dict:
+    def to_representation(self, instance: Model) -> dict:
         data = super().to_representation(instance)
         if hasattr(instance, "get_status_display"):
             data["status_label"] = instance.get_status_display()

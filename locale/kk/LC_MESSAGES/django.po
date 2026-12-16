@@ -1,11 +1,55 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: EventHub\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:53+0500\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Personal info"
+msgstr "Жеке мәліметтер"
+
+msgid "Permissions"
+msgstr "Рұқсаттар"
+
+msgid "Important dates"
+msgstr "Маңызды күндер"
+
+msgid "The last superuser cannot be demoted or deactivated."
+msgstr "Соңғы суперпайдаланушының құқықтарын төмендетуге немесе оны өшіруге болмайды."
+
+msgid "Superusers cannot be deleted in admin."
+msgstr "Суперпайдаланушыларды әкімші панелінде жоюға болмайды."
+
+msgid "User"
+msgstr "Пайдаланушы"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Inactive"
+msgstr "Белсенді емес"
+
+msgid "Staff"
+msgstr "Қызметкер"
+
+msgid "Member"
+msgstr "Қатысушы"
+
+msgid "Events"
+msgstr "Іс-шаралар"
+
+msgid "Activate"
+msgstr "Белсендіру"
+
+msgid "Deactivate"
+msgstr "Белсенділігін тоқтату"
+
+msgid "Users"
+msgstr "Пайдаланушылар"
 
 msgid "Invalid email or password."
 msgstr "Электрондық пошта немесе құпиясөз қате."
@@ -27,18 +71,6 @@ msgstr "Аты"
 
 msgid "Last name"
 msgstr "Тегі"
-
-msgid "Active"
-msgstr "Белсенді"
-
-msgid "Inactive"
-msgstr "Белсенді емес"
-
-msgid "Staff"
-msgstr "Қызметкер"
-
-msgid "Member"
-msgstr "Қатысушы"
 
 msgid "English"
 msgstr "Ағылшын тілі"
@@ -64,6 +96,7 @@ msgstr "Жасалған уақыт"
 msgid "Verify your EventHub email"
 msgstr "EventHub поштасын растаңыз"
 
+#, python-brace-format
 msgid "Your verification token (valid for 15 minutes): {token}"
 msgstr "Растау коды (15 минут жарамды): {token}"
 
@@ -82,6 +115,9 @@ msgstr "Растау коды жарамсыз немесе мерзімі өт�
 msgid "Email verified."
 msgstr "Электрондық пошта расталды."
 
+msgid "Bookings"
+msgstr "Брондаулар"
+
 msgid "Pending"
 msgstr "Растауды күтуде"
 
@@ -94,17 +130,8 @@ msgstr "Бас тартылды"
 msgid "Expired"
 msgstr "Мерзімі өтті"
 
-msgid "User"
-msgstr "Пайдаланушы"
-
-msgid "Users"
-msgstr "Пайдаланушылар"
-
 msgid "Event"
 msgstr "Іс-шара"
-
-msgid "Events"
-msgstr "Іс-шаралар"
 
 msgid "Quantity"
 msgstr "Саны"
@@ -117,9 +144,6 @@ msgstr "Жарамдылық мерзімі"
 
 msgid "Booking"
 msgstr "Брондау"
-
-msgid "Bookings"
-msgstr "Брондаулар"
 
 msgid "Verify your email first."
 msgstr "Алдымен электрондық поштаны растаңыз."
@@ -145,6 +169,7 @@ msgstr "Брондау мерзімі өткен немесе оны раста�
 msgid "Booking status updated"
 msgstr "Брондау мәртебесі өзгерді"
 
+#, python-brace-format
 msgid "Booking {id} for {event}: {status}; seats: {quantity}."
 msgstr "{event} үшін {id} брондауы: {status}; орын саны: {quantity}."
 
@@ -156,6 +181,39 @@ msgstr "Қызмет уақытша қолжетімсіз."
 
 msgid "Saved successfully; notification queue is unavailable. Do not repeat the write."
 msgstr "Сақталды; хабарландыру кезегі қолжетімсіз. Жазуды қайталамаңыз."
+
+msgid "Venues"
+msgstr "Өткізу орындары"
+
+msgid "Published events"
+msgstr "Жарияланған іс-шаралар"
+
+msgid "Reviews"
+msgstr "Пікірлер"
+
+msgid "Publish selected"
+msgstr "Таңдалғандарды жариялау"
+
+msgid "Cancel selected"
+msgstr "Таңдалғандардан бас тарту"
+
+msgid "Topic"
+msgstr "Тақырып"
+
+msgid "Slug"
+msgstr "Тақырып коды"
+
+msgid "Name (English)"
+msgstr "Атауы (ағылшынша)"
+
+msgid "Name (Russian)"
+msgstr "Атауы (орысша)"
+
+msgid "Name (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+msgid "Topics"
+msgstr "Тақырыптар"
 
 msgid "Draft"
 msgstr "Жоба"
@@ -171,9 +229,6 @@ msgstr "Ұйымдастырушы"
 
 msgid "Venue"
 msgstr "Өткізу орны"
-
-msgid "Venues"
-msgstr "Өткізу орындары"
 
 msgid "Title (English)"
 msgstr "Атауы (ағылшынша)"
@@ -226,11 +281,24 @@ msgstr "Тек жоба күйіндегі іс-шараларды өзгерт�
 msgid "Event must start in the future."
 msgstr "Іс-шара болашақта басталуы керек."
 
+msgid "One or more topics are unavailable."
+msgstr "Бір немесе бірнеше тақырып қолжетімсіз."
+
 msgid "Event status updated"
 msgstr "Іс-шара мәртебесі өзгерді"
 
+#, python-brace-format
 msgid "{event}: {status}."
 msgstr "{event}: {status}."
+
+msgid "Unknown query parameter."
+msgstr "Сұраудың белгісіз параметрі."
+
+msgid "Repeated query parameters are not supported."
+msgstr "Қайталанатын сұрау параметрлері қолдау таппайды."
+
+msgid "Lower bound must not exceed upper bound."
+msgstr "Төменгі шек жоғарғы шектен аспауы керек."
 
 msgid "Author"
 msgstr "Автор"
@@ -253,9 +321,6 @@ msgstr "Жиынтық жіберілген уақыт"
 msgid "Review"
 msgstr "Пікір"
 
-msgid "Reviews"
-msgstr "Пікірлер"
-
 msgid "A completed event and confirmed booking are required."
 msgstr "Аяқталған іс-шара мен расталған брондау қажет."
 
@@ -265,26 +330,19 @@ msgstr "Сіз бұл іс-шараға пікір қалдырғансыз."
 msgid "Low event rating"
 msgstr "Іс-шараның бағасы төмен"
 
+#, python-brace-format
 msgid "{event} received a rating of {rating}/5."
 msgstr "{event} іс-шарасы {rating}/5 бағасын алды."
 
 msgid "Event review digest"
 msgstr "Іс-шара пікірлерінің жиынтығы"
 
+#, python-brace-format
 msgid "{event}: {count} new reviews, average rating {average}/5."
 msgstr "{event}: {count} жаңа пікір, орташа баға {average}/5."
 
 msgid "Owner"
 msgstr "Иесі"
-
-msgid "Name (English)"
-msgstr "Атауы (ағылшынша)"
-
-msgid "Name (Russian)"
-msgstr "Атауы (орысша)"
-
-msgid "Name (Kazakh)"
-msgstr "Атауы (қазақша)"
 
 msgid "Address"
 msgstr "Мекенжай"
@@ -322,35 +380,6 @@ msgstr "Өткізу орны жақында жабылады"
 msgid "Venue closure recorded"
 msgstr "Өткізу орнының жабылуы тіркелді"
 
+#, python-brace-format
 msgid "{venue}: {reason}. From {start} until {end}."
 msgstr "{venue}: {reason}. {start} уақытынан {end} уақытына дейін."
-
-msgid "Personal info"
-msgstr "Жеке мәліметтер"
-
-msgid "Permissions"
-msgstr "Рұқсаттар"
-
-msgid "Important dates"
-msgstr "Маңызды күндер"
-
-msgid "Activate"
-msgstr "Белсендіру"
-
-msgid "Deactivate"
-msgstr "Белсенділігін тоқтату"
-
-msgid "Publish selected"
-msgstr "Таңдалғандарды жариялау"
-
-msgid "Cancel selected"
-msgstr "Таңдалғандардан бас тарту"
-
-msgid "Published events"
-msgstr "Жарияланған іс-шаралар"
-
-msgid "The last superuser cannot be demoted or deactivated."
-msgstr "Соңғы суперпайдаланушының құқықтарын төмендетуге немесе оны өшіруге болмайды."
-
-msgid "Superusers cannot be deleted in admin."
-msgstr "Суперпайдаланушыларды әкімші панелінде жоюға болмайды."

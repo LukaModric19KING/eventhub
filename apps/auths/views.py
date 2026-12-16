@@ -157,7 +157,7 @@ class UserViewSet(CollectionMixin, ViewSet):
 
 
 class HeaderTokenRefreshView(TokenRefreshView):
-    def post(self, request, *args, **kwargs) -> Response:
+    def post(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         response = super().post(request, *args, **kwargs)
         if response.status_code == status.HTTP_200_OK:
             response[ACCESS_HEADER] = response.data.pop("access")

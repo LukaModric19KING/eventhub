@@ -6,12 +6,14 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.auths.models import User
 from apps.bookings.models import Booking
 from apps.common import Conflict, queue, save_clean
+from apps.events.models import Event
 from apps.events.services import HOLD_MINUTES, eligible_event, lock_event, reserved_seats
 
 
-def expire_locked(event) -> None:
+def expire_locked(event: Event) -> None:
     from apps.bookings.tasks import notify_booking_status
 
     expired = event.bookings.filter(status=Booking.Status.PENDING, expires_at__lte=timezone.now())
@@ -21,7 +23,7 @@ def expire_locked(event) -> None:
         queue(notify_booking_status, pk, Booking.Status.EXPIRED)
 
 
-def save_booking(user, data: dict, instance: Booking | None = None) -> Booking:
+def save_booking(user: User, data: dict, instance: Booking | None = None) -> Booking:
     from apps.bookings.tasks import notify_booking_status
 
     if not user.email_verified_at:
@@ -62,7 +64,7 @@ def save_booking(user, data: dict, instance: Booking | None = None) -> Booking:
         return obj
 
 
-def transition_booking(user, booking: Booking, target: str) -> Booking:
+def transition_booking(user: User, booking: Booking, target: str) -> Booking:
     from apps.bookings.tasks import notify_booking_status
 
     with transaction.atomic():

@@ -3,12 +3,13 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
+from apps.auths.models import User
 from apps.cache import invalidate_public
 from apps.common import assign, queue, save_clean
 from apps.venues.models import Venue, VenueClosure
 
 
-def save_venue(user, data: dict, instance: Venue | None = None) -> Venue:
+def save_venue(user: User, data: dict, instance: Venue | None = None) -> Venue:
     with transaction.atomic():
         obj = (
             Venue.objects.select_for_update().get(pk=instance.pk) if instance else Venue(owner=user)
@@ -18,7 +19,7 @@ def save_venue(user, data: dict, instance: Venue | None = None) -> Venue:
         return obj
 
 
-def save_closure(user, data: dict, instance: VenueClosure | None = None) -> VenueClosure:
+def save_closure(user: User, data: dict, instance: VenueClosure | None = None) -> VenueClosure:
     from apps.venues.tasks import notify_closure_created
 
     with transaction.atomic():

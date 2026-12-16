@@ -6,11 +6,10 @@ than reading quickly. The timings are targets, not a recorded rehearsal.
 
 ## 1. Title — 20 seconds
 
-Good afternoon. I am presenting EventHub, a backend API for discovering events,
+Good afternoon. My name is Imran Davrishev. I am presenting EventHub, a backend API for discovering events,
 reserving limited seats and reviewing attended events. The final extends the
-existing Midterm and Endterm project. Development assistance was used for
-implementation, debugging, testing and explanations; the delivered code and
-its limitations are available for inspection.
+existing Midterm and Endterm project. The source code and verified behavior
+are available for inspection.
 
 ## 2. Contents — 15 seconds
 

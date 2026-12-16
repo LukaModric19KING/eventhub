@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-16T22:15:38.365375+00:00",
+  "verified_at_utc": "2026-12-16T22:45:14.025530+00:00",
   "tested_source": "b9df79192bdc2d987b72d687a1b715767a93acb8",
   "files": [
     {
@@ -10,19 +10,19 @@
     },
     {
       "name": "EventHub_Final_Presentation_EN.pdf",
-      "bytes": 333538,
-      "sha256": "d3e3dc63d11d50ccae647cf0718a6da8d2b377bacfe837a2227e1dae2ebf75ae",
+      "bytes": 332796,
+      "sha256": "e77d246b99c7ce6b4b8943ad8243084c0db464eff7f429f44d8f24517a0b7436",
       "pages": 14
     },
     {
       "name": "EventHub_Final_Presentation_EN.pptx",
-      "bytes": 81539,
-      "sha256": "054d40ae1ff6740d40e0bf1d386b7ea932a4ba1442f0713ef4dbc031c7f86265"
+      "bytes": 82048,
+      "sha256": "430ff180e9654a5896b332b4a5fbcd1af3390683e29cf52955afcf68074e6ce1"
     },
     {
       "name": "EventHub_Final_Script_EN.pdf",
-      "bytes": 71779,
-      "sha256": "8318121644fbc7e986a821424b1465dc9c10842ebc71bc1cd0b7156b6f729b13",
+      "bytes": 71765,
+      "sha256": "504104b5b7e9736caf05fae047941c5e28160e79122482f97148c1c699da79ca",
       "pages": 3
     }
   ],

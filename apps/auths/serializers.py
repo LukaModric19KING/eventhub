@@ -8,7 +8,7 @@ from apps.auths.constants import INVALID_LOGIN
 from apps.auths.models import User
 
 
-class ProfileSerializer(serializers.ModelSerializer):
+class ProfileReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
@@ -19,7 +19,20 @@ class ProfileSerializer(serializers.ModelSerializer):
             "preferred_language",
             "email_verified_at",
         ]
-        read_only_fields = ["id", "email", "email_verified_at"]
+        read_only_fields = fields
+
+
+class ProfileWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "preferred_language"]
+
+
+class PublicUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["id", "first_name", "last_name"]
+        read_only_fields = fields
 
 
 class RegisterSerializer(serializers.ModelSerializer):

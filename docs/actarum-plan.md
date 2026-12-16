@@ -19,3 +19,14 @@ localization → acceptance/defense. Register actual tasks/subtasks/blocks/sprin
 real authorized access and accurate status/dates. Student must register KBTU email, verify
 it, obtain team-lead rights, clarify exact-five/solo and late-submission rules, and enter
 real names/positions in the instructor spreadsheet. These steps remain manual.
+
+## Final extension — real code, not registered tracker activity
+
+The final source work adds separate serializers, filters/pagination, event topics,
+annotated discovery, tests and defense materials. Appropriate new tracking items are
+an Event Discovery epic, an API Contracts epic and a Final Verification sprint with
+subtasks for the actual changes. Reference actual Git commits and current evidence;
+do not backdate activity or invent work recordings. Code completion and tracker
+registration are separate statuses. No final-session Actarum records, hours or
+recordings have been verified. The author reports individual work; 4–5-person final
+group rules and required project permissions need instructor resolution.

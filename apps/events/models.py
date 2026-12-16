@@ -4,6 +4,22 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 TITLE_LENGTH = 200
+TOPIC_SLUG_LENGTH = 80
+
+
+class Topic(models.Model):
+    slug = models.SlugField(_("Slug"), max_length=TOPIC_SLUG_LENGTH, unique=True)
+    name_en = models.CharField(_("Name (English)"), max_length=TITLE_LENGTH)
+    name_ru = models.CharField(_("Name (Russian)"), max_length=TITLE_LENGTH)
+    name_kk = models.CharField(_("Name (Kazakh)"), max_length=TITLE_LENGTH)
+
+    class Meta:
+        ordering = ["slug", "pk"]
+        verbose_name = _("Topic")
+        verbose_name_plural = _("Topics")
+
+    def __str__(self) -> str:
+        return self.name_en
 
 
 class Event(models.Model):
@@ -28,6 +44,9 @@ class Event(models.Model):
     description_en = models.TextField(_("Description (English)"))
     description_ru = models.TextField(_("Description (Russian)"))
     description_kk = models.TextField(_("Description (Kazakh)"))
+    topics = models.ManyToManyField(
+        Topic, related_name="events", blank=True, verbose_name=_("Topics")
+    )
     starts_at = models.DateTimeField(_("Starts at"))
     ends_at = models.DateTimeField(_("Ends at"))
     capacity = models.PositiveIntegerField(_("Capacity"))

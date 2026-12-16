@@ -5,7 +5,7 @@ from django.urls import include, path
 
 from apps.auths.views import HeaderTokenRefreshView, UserViewSet
 from apps.bookings.views import BookingViewSet
-from apps.events.views import EventViewSet
+from apps.events.views import EventViewSet, TopicViewSet
 from apps.reviews.views import ReviewViewSet
 from apps.venues.views import ClosureViewSet, VenueViewSet
 
@@ -16,7 +16,7 @@ urlpatterns = [
 for app, registrations in [
     ("auths", [("users", UserViewSet)]),
     ("venues", [("venues", VenueViewSet), ("closures", ClosureViewSet)]),
-    ("events", [("events", EventViewSet)]),
+    ("events", [("events", EventViewSet), ("topics", TopicViewSet)]),
     ("bookings", [("bookings", BookingViewSet)]),
     ("reviews", [("reviews", ReviewViewSet)]),
 ]:

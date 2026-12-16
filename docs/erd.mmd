@@ -1,0 +1,65 @@
+erDiagram
+    User ||--o{ Venue : owns
+    User ||--o{ Event : organizes
+    User ||--o{ Booking : reserves
+    User ||--o{ Review : authors
+    Venue ||--o{ VenueClosure : closes
+    Venue ||--o{ Event : hosts
+    Event ||--o{ Booking : receives
+    Event ||--o{ Review : receives
+    Event }o--o{ Topic : classifies
+    User {
+        bigint id PK
+        string email UK
+        string first_name
+        string last_name
+        string preferred_language "EN / RU / KZ"
+        datetime email_verified_at
+        boolean is_staff
+    }
+    Venue {
+        bigint id PK
+        bigint owner_id FK "PROTECT"
+        string name_en_ru_kk
+        text description_en_ru_kk
+        int capacity
+        boolean is_active
+    }
+    VenueClosure {
+        bigint id PK
+        bigint venue_id FK "CASCADE"
+        datetime starts_at
+        datetime ends_at
+        text reason_en_ru_kk
+    }
+    Event {
+        bigint id PK
+        bigint organizer_id FK "PROTECT"
+        bigint venue_id FK "PROTECT"
+        string title_en_ru_kk
+        text description_en_ru_kk
+        datetime starts_at
+        datetime ends_at
+        int capacity
+        string status
+    }
+    Topic {
+        bigint id PK
+        string slug UK
+        string name_en_ru_kk
+    }
+    Booking {
+        bigint id PK
+        bigint user_id FK "PROTECT"
+        bigint event_id FK "PROTECT"
+        int quantity
+        string status "partial UNIQUE active user/event"
+        datetime expires_at
+    }
+    Review {
+        bigint id PK
+        bigint author_id FK "PROTECT; UNIQUE author/event"
+        bigint event_id FK "PROTECT"
+        int rating "1..5"
+        text body_en_ru_kk
+    }

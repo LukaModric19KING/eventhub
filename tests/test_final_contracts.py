@@ -52,6 +52,12 @@ class FinalContractTests(TestCase):
                 response = self.client.get("/api/events/v1/events?" + query)
                 self.assertEqual(response.status_code, 400, response.data)
 
+    def test_drf_json_format_override_remains_compatible(self):
+        response = self.client.get("/api/events/v1/events?format=json&topic=web")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response["Content-Type"], "application/json")
+        self.assertEqual(response.data["count"], 1)
+
     def test_filters_search_translations_and_validate_date_order(self):
         response = self.client.get("/api/events/v1/events?search=Практикум&status=PUBLISHED")
         self.assertEqual(response.status_code, 200)

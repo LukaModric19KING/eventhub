@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.auths.models import User
 from apps.bookings.models import Booking
-from apps.events.models import Event
+from apps.events.models import TOPIC_SLUG_LENGTH, Event
 from apps.pagination import MAX_PAGE_SIZE
 from apps.reviews.models import MAX_RATING, MIN_RATING
 
@@ -14,6 +14,7 @@ SEARCH_LENGTH = 200
 
 
 class CollectionQuerySerializer(serializers.Serializer):
+    format = serializers.ChoiceField(choices=["json", "api"], required=False)
     page = serializers.IntegerField(min_value=1, required=False)
     page_size = serializers.IntegerField(min_value=1, max_value=MAX_PAGE_SIZE, required=False)
 
@@ -67,6 +68,11 @@ class EventQuerySerializer(SearchQuerySerializer):
     status = serializers.ChoiceField(choices=Event.Status.choices, required=False)
     starts_after = serializers.DateTimeField(required=False)
     starts_before = serializers.DateTimeField(required=False)
+    topic = serializers.SlugField(max_length=TOPIC_SLUG_LENGTH, required=False)
+    min_available = serializers.IntegerField(min_value=0, required=False)
+    ordering = serializers.ChoiceField(
+        choices=["starts_at", "-starts_at", "-average_rating"], required=False
+    )
 
 
 class BookingQuerySerializer(CollectionQuerySerializer):

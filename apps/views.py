@@ -104,7 +104,7 @@ class ResourceViewSet(CollectionMixin, ViewSet):
 
     def destroy(self, request: Request, pk: str | None = None) -> Response:
         from apps.bookings.models import Booking
-        from apps.events.models import Event
+        from apps.events.models import Event, Topic
         from apps.venues.models import Venue, VenueClosure
 
         obj = self.object(request, pk)
@@ -115,6 +115,10 @@ class ResourceViewSet(CollectionMixin, ViewSet):
                 elif isinstance(obj, VenueClosure):
                     Venue.objects.select_for_update().get(pk=obj.venue_id)
                     obj = VenueClosure.objects.select_for_update().get(pk=obj.pk)
+                elif isinstance(obj, Topic):
+                    obj = find(Topic.objects.select_for_update(), obj.pk)
+                    if obj.events.exists():
+                        raise Conflict
                 else:
                     event = lock_event(obj.pk if isinstance(obj, Event) else obj.event_id)
                     obj = (
